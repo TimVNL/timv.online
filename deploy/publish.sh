@@ -164,7 +164,7 @@ fi
 rsync "${RSYNC_FLAGS[@]}" public/ "$DEST_PREFIX/$SHA/"
 
 if [ "$DRY_RUN" = "1" ]; then
-  echo "publish: dry run, symlink switch and pruning skipped."
+  echo "publish: dry run, symlink switch, pruning and vtc refresh skipped."
   echo "publish: current -> ${PREVIOUS:-none}"
   exit 0
 fi
@@ -174,5 +174,26 @@ switch_current "$SHA"
 
 echo "publish: pruning to the last $DEPLOY_KEEP releases (never the live one)."
 remote_run "cd '$DEPLOY_PATH' && live=\$(basename \"\$(readlink current 2>/dev/null)\" 2>/dev/null || true); if [ -n \"\$live\" ]; then ls -1dt */ 2>/dev/null | grep -E '^[0-9a-f]{40}/\$' | sed 's:/*\$::' | grep -vx \"\$live\" | tail -n +$DEPLOY_KEEP | xargs -r rm -rf; else ls -1dt */ 2>/dev/null | grep -E '^[0-9a-f]{40}/\$' | sed 's:/*\$::' | tail -n +$((DEPLOY_KEEP + 1)) | xargs -r rm -rf; fi"
+
+# --- vtc data ---------------------------------------------------------------
+
+# The /vtc/ page reads pre-generated JSON from /vtc-data/ on the server (the
+# data path and the nginx alias are documented in deploy/vtc-refresh.sh).
+# Upload the refresh script next to the releases, where pruning never touches
+# it, and run it once per deploy. The daily cron that keeps the data fresh
+# between deploys is installed once by hand; the exact line is printed below.
+
+echo "publish: uploading vtc-refresh.sh."
+if [ "$LOCAL_TEST" = "1" ]; then
+  cp deploy/vtc-refresh.sh "$DEPLOY_PATH/vtc-refresh.sh"
+  OUT="$DEPLOY_PATH/vtc-data" sh "$DEPLOY_PATH/vtc-refresh.sh" \
+    || echo "publish: vtc refresh failed, ignoring." >&2
+else
+  rsync -az -e "$SSH_CMD" deploy/vtc-refresh.sh "$DEST_PREFIX/vtc-refresh.sh"
+  remote_run "sh '$DEPLOY_PATH/vtc-refresh.sh'" \
+    || echo "publish: vtc refresh failed, the cron will catch up." >&2
+fi
+echo "publish: vtc data refreshed. Daily cron, install once by hand (crontab -e):"
+echo "  37 4 * * * sh $DEPLOY_PATH/vtc-refresh.sh >/dev/null 2>&1"
 
 echo "publish: done. $SHA is live. Rollback with: deploy/publish.sh --rollback <sha>"
