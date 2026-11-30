@@ -6,7 +6,9 @@
 # /vtc-data/. Only this server ever talks to Trucky; site visitors only ever
 # read these pre-generated files. Requires GNU date and curl (any Linux).
 #
-#   OUT=/srv/timv/vtc-data ./vtc-refresh.sh
+# By default the JSON lands in vtc-data/ next to this script, which on the
+# server is <deploy path>/vtc-data since publish.sh uploads the script there.
+# Override with OUT for anything else.
 #
 # deploy/publish.sh uploads this script to <deploy path>/vtc-refresh.sh and
 # runs it once per deploy. The daily cron is installed once by hand, here at
@@ -17,7 +19,7 @@
 
 set -eu
 
-OUT="${OUT:-/srv/timv/vtc-data}"
+OUT="${OUT:-$(cd "$(dirname "$0")" && pwd)/vtc-data}"
 UA="CloudFabrik Logistics (timv.online)"
 BASE="https://e.truckyapp.com/api/v1"
 ID=23848

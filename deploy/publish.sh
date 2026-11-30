@@ -186,7 +186,7 @@ remote_run "cd '$DEPLOY_PATH' && live=\$(basename \"\$(readlink current 2>/dev/n
 echo "publish: uploading vtc-refresh.sh."
 if [ "$LOCAL_TEST" = "1" ]; then
   cp deploy/vtc-refresh.sh "$DEPLOY_PATH/vtc-refresh.sh"
-  OUT="$DEPLOY_PATH/vtc-data" sh "$DEPLOY_PATH/vtc-refresh.sh" \
+  sh "$DEPLOY_PATH/vtc-refresh.sh" \
     || echo "publish: vtc refresh failed, ignoring." >&2
 else
   rsync -az -e "$SSH_CMD" deploy/vtc-refresh.sh "$DEST_PREFIX/vtc-refresh.sh"
