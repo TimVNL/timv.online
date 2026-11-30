@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale | default "en" }}" class="scroll-smooth" x-data="themeToggle">
+  <head>
+    {{ partial "site/head.html" . }}
+  </head>
+  <body class="min-h-screen bg-background text-foreground">
+    {{ $isPostsSurface := or (eq .Section "posts") (eq .Type "posts") }}
+    <!-- Shadowed from themes/nerdy/layouts/baseof.html: the vtc layout is a
+         home-style surface (no header/footer, main provides its own container).
+         Keep in sync when the theme's baseof changes. -->
+    {{ $isHomeSurface := or .IsHome $isPostsSurface (eq .Layout "vtc") }}
+    <a class="nerdy-skip-link" href="#main-content">Skip to main content</a>
+    {{ partial "site/theme-toggle-float.html" . }}
+    {{ if not $isHomeSurface }}{{ partial "site/header.html" . }}{{ end }}
+    <main id="main-content" tabindex="-1" class="{{ if $isHomeSurface }}w-full{{ else }}mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8{{ end }}">
+      {{ block "main" . }}{{ end }}
+    </main>
+    {{ if not $isHomeSurface }}{{ partial "site/footer.html" . }}{{ end }}
+  </body>
+</html>
