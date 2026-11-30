@@ -47,6 +47,19 @@ items:
       - label: Code
         url: https://github.com/TimVNL/nix-darwin
         icon: github
+  - title: my-home-assistant
+    role: Ongoing · Maintainer
+    description: "The YAML side of my Home Assistant setup: hand-written automations, packages, and Zigbee2MQTT. Secrets stay out of git."
+    tech:
+      - YAML
+      - Python
+      - Zigbee2MQTT
+    accent: emerald
+    type: Open Source
+    links:
+      - label: Code
+        url: https://github.com/TimVNL/my-home-assistant
+        icon: github
   - title: RocaNLD
     role: Ongoing · Webmaster
     description: "WordPress site I built for my mom's hobby: painted stones traveling the world. Did you find one?"
