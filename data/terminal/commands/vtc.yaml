@@ -1,5 +1,5 @@
 name: vtc
 label: VTC
 description: Time to deliver
-quick: false
+quick: true
 weight: 67
