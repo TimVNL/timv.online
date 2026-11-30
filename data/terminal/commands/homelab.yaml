@@ -27,6 +27,9 @@ services:
   - name: swag-proxy
     image: linuxserver/swag
     status: Up
+  - name: arcane
+    image: ghcr.io/getarcaneapp/manager
+    status: Up
   - name: EuroTruckSimulator2
     image: ich777/steamcmd:ets2
     status: Up

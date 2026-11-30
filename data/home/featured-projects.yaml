@@ -2,7 +2,7 @@ id: featured-projects
 type: projects
 icon: code
 title: Projects
-featuredLimit: 6
+featuredLimit: 7
 items:
   - title: hypernode-botstopper-policies
     role: Ongoing · Maintainer
