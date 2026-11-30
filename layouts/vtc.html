@@ -7,11 +7,11 @@
       <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
         {{ partial "home/sidebar.html" . }}
 
-        <div class="flex flex-col gap-8 lg:col-span-8">
-          {{ partial "terminal.html" . }}
-
-          <div class="flex flex-col gap-4">
-            <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div class="flex flex-col gap-4 lg:col-span-8">
+          <div>
+            <a href="{{ site.Home.RelPermalink }}" title="Back to home" aria-label="Back to home" class="inline-flex items-center rounded border border-slate-300 bg-white/80 px-2.5 py-1 font-mono text-[10px] font-bold normal-case tracking-wider text-slate-700 transition-colors hover:border-accent-cyan/40 hover:bg-white hover:text-accent-cyan active:scale-95 dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-300 dark:hover:bg-slate-600">cd ~</a>
+          </div>
+          <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
       <article id="cfl-company" aria-busy="true" class="nerdy-card nerdy-card-accent-amber flex flex-col justify-center p-6 lg:col-span-2">
         <div class="flex items-start justify-between gap-4">
           <div class="flex min-w-0 items-start gap-4">
@@ -161,7 +161,6 @@
     <noscript>
       <p class="font-mono text-xs nerdy-muted-soft">Live numbers need JavaScript. The full stats are on the Trucky hub page.</p>
     </noscript>
-          </div>
         </div>
       </div>
     </div>
