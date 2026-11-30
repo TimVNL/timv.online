@@ -16,11 +16,11 @@ stats:
   episodes: "6,691"
 months:
   # last six months, plays per month; add the new month, drop the oldest
-  - { name: may, plays: 76 }
   - { name: jun, plays: 55 }
   - { name: jul, plays: 49 }
   - { name: aug, plays: 87 }
   - { name: sep, plays: 43 }
   - { name: oct, plays: 178 }
+  - { name: nov, plays: 42 }
 genres: [Comedy, Adventure, Action, Science Fiction]
 favorites: []     # e.g. [The Expanse, Star Trek: TNG, Interstellar]
