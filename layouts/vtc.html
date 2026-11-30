@@ -159,6 +159,7 @@
       var STALE_AFTER = 48 * 60 * 60 * 1000;
       var fmt = new Intl.NumberFormat("en-US");
       var monthFmt = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+      var monthNameFmt = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" });
       var stampFmt = new Intl.DateTimeFormat("en-US", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" });
       var chipFmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
       var whenFmt = new Intl.DateTimeFormat("en-US", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" });
@@ -177,6 +178,14 @@
         monthList.push({ m: md.getUTCMonth() + 1, y: md.getUTCFullYear() });
         md.setUTCMonth(md.getUTCMonth() - 1);
       }
+
+      // "Last 6 months" range chip, e.g. "Jun - Nov 2026" or "Dec 2025 - Nov 2026"
+      var oldest = monthList[monthList.length - 1];
+      var rangeFrom = new Date(Date.UTC(oldest.y, oldest.m - 1, 1));
+      var rangeTo = new Date(Date.UTC(year, month - 1, 1));
+      text("cfl-months-range", oldest.y === year
+        ? monthNameFmt.format(rangeFrom) + " - " + monthNameFmt.format(rangeTo) + " " + year
+        : monthFmt.format(rangeFrom) + " - " + monthFmt.format(rangeTo));
 
       function getJSON(file) {
         return fetch(DATA + "/" + file).then(function (response) {
@@ -203,6 +212,8 @@
           img.src = data.avatar_url;
           $("cfl-avatar-wrap").classList.remove("hidden");
         }
+        var created = data.created_at ? new Date(data.created_at) : null;
+        text("cfl-at-since", "since " + (isNaN(created && created.getTime()) ? FOUNDING_YEAR : monthFmt.format(created)));
       }
 
       function monthRow(item) {
@@ -347,6 +358,7 @@
         text("cfl-name", "Trucky hub");
         text("cfl-slogan", "server refresh pending, see the link below");
         text("cfl-members", "n/a");
+        text("cfl-at-since", "since " + FOUNDING_YEAR);
       }
 
       function failAllTime() {
