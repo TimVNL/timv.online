@@ -12,8 +12,8 @@
             <a href="{{ site.Home.RelPermalink }}" title="Back to home" aria-label="Back to home" class="inline-flex items-center rounded border border-slate-300 bg-white/80 px-2.5 py-1 font-mono text-[10px] font-bold normal-case tracking-wider text-slate-700 transition-colors hover:border-accent-cyan/40 hover:bg-white hover:text-accent-cyan active:scale-95 dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-300 dark:hover:bg-slate-600">cd ~</a>
           </div>
           <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-      <article id="cfl-company" aria-busy="true" class="nerdy-card nerdy-card-accent-amber flex flex-col justify-center p-6 lg:col-span-2">
-        <div class="flex items-start justify-between gap-4">
+      <article id="cfl-company" aria-busy="true" class="group nerdy-card nerdy-card-hover nerdy-card-accent-amber flex flex-col justify-center p-6 lg:col-span-2">
+        <a href="https://hub.truckyapp.com/company/23848" target="_blank" rel="noopener noreferrer" class="flex items-start justify-between gap-4">
           <div class="flex min-w-0 items-start gap-4">
             <div id="cfl-avatar-wrap" class="hidden h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-slate-300/70 bg-slate-100/80 dark:border-slate-700/80 dark:bg-slate-800/70">
               <img id="cfl-avatar" class="h-full w-full object-contain p-1" alt="CloudFabrik Logistics company logo" loading="lazy">
@@ -21,13 +21,14 @@
             <div class="min-w-0">
               <h1 class="text-xl font-bold tracking-tight nerdy-card-title nerdy-title-accent-amber">
                 <span id="cfl-name">Loading</span>
+                <span aria-hidden="true" class="text-sm font-normal text-accent-amber/60">↗</span>
                 <span id="cfl-tag" class="hidden align-middle" aria-hidden="true"></span>
               </h1>
               <p id="cfl-slogan" class="mt-1 line-clamp-2 text-sm leading-5 nerdy-muted-soft">fetching from the server</p>
             </div>
           </div>
           <span id="cfl-members" class="nerdy-chip nerdy-chip-amber shrink-0 px-2.5 py-1 font-bold leading-4 tracking-wide uppercase">…</span>
-        </div>
+        </a>
       </article>
 
       <article id="cfl-months" aria-busy="true" class="nerdy-card nerdy-card-accent-cyan flex flex-col p-6">
@@ -46,7 +47,6 @@
           </thead>
           <tbody id="cfl-months-body"></tbody>
         </table>
-        <p class="mt-auto pt-4 font-mono text-xs nerdy-muted-soft">Km as logged by TruckersMP drivers. Board is the position on Trucky's monthly company ranking. The top row is the month in progress.</p>
       </article>
 
       <article id="cfl-alltime" aria-busy="true" class="nerdy-card nerdy-card-accent-emerald p-6">
@@ -113,13 +113,14 @@
       </article>
 
       <article id="cfl-last" aria-busy="true" class="nerdy-card nerdy-card-accent-amber p-6">
-        <div class="flex items-start justify-between gap-4">
-          <h2 class="text-xl font-bold tracking-tight nerdy-card-title nerdy-title-accent-amber">Last delivery</h2>
-          <span id="cfl-last-chip" class="nerdy-chip nerdy-chip-amber shrink-0 px-2.5 py-1 font-bold leading-4 tracking-wide uppercase">…</span>
-        </div>
+        <h2 class="text-xl font-bold tracking-tight nerdy-card-title nerdy-title-accent-amber">Last delivery</h2>
         <div class="mt-4 space-y-3 border-t border-slate-300/60 pt-4 font-mono text-xs dark:border-slate-700/70">
           <div class="flex items-center justify-between gap-4 border-b border-slate-200/80 pb-2 last:border-b-0 last:pb-0 dark:border-slate-700/50">
-            <span class="nerdy-muted">Driver:</span>
+            <span class="nerdy-muted">Delivered:</span>
+            <span id="cfl-last-when" class="text-right font-bold text-accent-amber">…</span>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b border-slate-200/80 pb-2 last:border-b-0 last:pb-0 dark:border-slate-700/50">
+            <span id="cfl-last-driver-label" class="nerdy-muted">Driver:</span>
             <span id="cfl-last-driver" class="text-right font-bold text-accent-amber">…</span>
           </div>
           <div class="flex items-center justify-between gap-4 border-b border-slate-200/80 pb-2 last:border-b-0 last:pb-0 dark:border-slate-700/50">
@@ -130,7 +131,7 @@
             <span class="nerdy-muted">Cargo:</span>
             <span id="cfl-last-cargo" class="text-right font-bold text-accent-amber">…</span>
           </div>
-          <div class="flex items-center justify-between gap-4 border-b border-slate-200/80 pb-2 last:border-b-0 last:pb-0 dark:border-slate-700/50">
+          <div id="cfl-last-truck-row" class="flex items-center justify-between gap-4 border-b border-slate-200/80 pb-2 last:border-b-0 last:pb-0 dark:border-slate-700/50">
             <span class="nerdy-muted">Truck:</span>
             <span id="cfl-last-truck" class="text-right font-bold text-accent-amber">…</span>
           </div>
@@ -147,16 +148,16 @@
             <span id="cfl-last-duration" class="text-right font-bold text-accent-amber">…</span>
           </div>
         </div>
-        <p id="cfl-last-foot" class="mt-4 hidden font-mono text-xs nerdy-muted-soft">
-          delivered <span id="cfl-last-when">…</span>
-          <a id="cfl-last-link" class="nerdy-link underline" href="https://hub.truckyapp.com/company/23848" target="_blank" rel="noopener noreferrer" hidden> · view this delivery on the hub</a>
+        <p id="cfl-last-foot" class="mt-4 hidden justify-end font-mono text-xs nerdy-muted-soft">
+          <span id="cfl-last-link-wrap" class="hidden shrink-0">
+            <a id="cfl-last-link" class="nerdy-chip nerdy-chip-cyan inline-flex items-center gap-1 whitespace-nowrap font-bold tracking-wider transition-colors hover:border-accent-cyan/50 hover:bg-accent-cyan/20 active:scale-95" href="https://hub.truckyapp.com/company/23848" target="_blank" rel="noopener noreferrer">view this delivery on Trucky <span aria-hidden="true">↗</span></a>
+          </span>
         </p>
       </article>
     </div>
 
     <p class="font-mono text-xs nerdy-muted-soft" role="status">
-      numbers from the Trucky hub API, <span id="cfl-fetched">waiting for the server refresh</span> ·
-      <a class="nerdy-link underline" href="https://hub.truckyapp.com/company/23848" target="_blank" rel="noopener noreferrer">hub.truckyapp.com/company/23848</a>
+      <span id="cfl-fetched-dot" class="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-slate-400 align-middle" aria-hidden="true"></span><span id="cfl-fetched">refresh pending</span>
     </p>
     <noscript>
       <p class="font-mono text-xs nerdy-muted-soft">Live numbers need JavaScript. The full stats are on the Trucky hub page.</p>
@@ -175,13 +176,31 @@
       var monthFmt = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
       var monthNameFmt = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" });
       var stampFmt = new Intl.DateTimeFormat("en-US", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" });
-      var chipFmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
       var whenFmt = new Intl.DateTimeFormat("en-US", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" });
       var currency = "T¢";
       var $ = function (id) { return document.getElementById(id); };
       var text = function (id, value) { $(id).textContent = value; };
-      var km = function (value) { return fmt.format(Math.round(value || 0)) + " km"; };
+      var num = function (value) { return fmt.format(Math.round(value || 0)); };
       var board = function (position) { return position > 0 ? "#" + fmt.format(position) : "n/a"; };
+      var stampDot = function (color) { $("cfl-fetched-dot").className = "mr-1.5 inline-block h-1.5 w-1.5 rounded-full align-middle " + color; };
+      var dimValue = function (id, main, tail) {
+        var el = $(id);
+        el.textContent = main;
+        if (tail) {
+          var span = document.createElement("span");
+          span.className = "font-medium opacity-60";
+          span.textContent = tail;
+          el.appendChild(span);
+        }
+      };
+      var shortDuration = function (value) {
+        if (!value) return "";
+        return value
+          .replace(/ days/g, "d").replace(/ day/g, "d")
+          .replace(/ hours/g, "h").replace(/ hour/g, "h")
+          .replace(/ minutes/g, "m").replace(/ minute/g, "m")
+          .replace(/ seconds/g, "s").replace(/ second/g, "s");
+      };
 
       var now = new Date();
       var month = now.getUTCMonth() + 1;
@@ -235,7 +254,7 @@
         var existing = document.getElementById(id);
         if (existing) return existing;
         var tr = document.createElement("tr");
-        tr.className = "border-b border-slate-200/80 last:border-b-0 dark:border-slate-700/50";
+        tr.className = (item.y === year && item.m === month ? "bg-accent-cyan/5 " : "") + "border-b border-slate-200/80 last:border-b-0 dark:border-slate-700/50";
         tr.id = id;
         var th = document.createElement("th");
         th.scope = "row";
@@ -255,14 +274,21 @@
         var tr = monthRow(item);
         var total = data.total || {};
         var ets2 = data.ets2 || {};
-        tr.children[1].textContent = km(total.real_km);
+        tr.children[1].textContent = num(total.real_km);
         tr.children[2].textContent = fmt.format(total.jobs_completed || 0);
         tr.children[3].textContent = board(ets2.leaderbords_position_real_miles);
+        var empty = !(total.real_km > 0) && !(total.jobs_completed > 0);
+        for (var i = 1; i < 4; i++) {
+          tr.children[i].className = empty ? "py-2 text-right font-medium nerdy-muted-soft" : "py-2 text-right font-bold";
+        }
       }
 
       function failMonth(item) {
         var tr = monthRow(item);
-        for (var i = 1; i < 4; i++) tr.children[i].textContent = "n/a";
+        for (var i = 1; i < 4; i++) {
+          tr.children[i].textContent = "n/a";
+          tr.children[i].className = "py-2 text-right font-medium nerdy-muted-soft";
+        }
       }
 
       function loadMonths() {
@@ -280,14 +306,14 @@
       }
 
       function fillAllTime(data) {
-        text("cfl-at-distance", km(data.distance_driven_on_job_km));
+        dimValue("cfl-at-distance", num(data.distance_driven_on_job_km), " km");
         text("cfl-at-jobs", fmt.format(data.jobs_delivered || 0));
-        text("cfl-at-nodamage", fmt.format(data.no_damage_jobs || 0) + " of " + fmt.format(data.jobs_delivered || 0));
-        text("cfl-at-longest", km(data.max_real_distance_km));
-        text("cfl-at-avg", km(data.avg_real_distance_km));
+        dimValue("cfl-at-nodamage", fmt.format(data.no_damage_jobs || 0), " of " + fmt.format(data.jobs_delivered || 0));
+        dimValue("cfl-at-longest", num(data.max_real_distance_km), " km");
+        dimValue("cfl-at-avg", num(data.avg_real_distance_km), " km");
         text("cfl-at-wot", fmt.format(data.wotr_contracts || 0));
-        text("cfl-at-earned", fmt.format(Math.round(data.total_earned_money || 0)) + " " + currency);
-        text("cfl-at-biggest", fmt.format(Math.round(data.max_revenue || 0)) + " " + currency);
+        dimValue("cfl-at-earned", num(data.total_earned_money), " " + currency);
+        dimValue("cfl-at-biggest", num(data.max_revenue), " " + currency);
         text("cfl-at-late", fmt.format(data.total_jobs_late || 0));
       }
 
@@ -296,7 +322,7 @@
         var existing = document.getElementById(id);
         if (existing) return existing;
         var tr = document.createElement("tr");
-        tr.className = "border-b border-slate-200/80 last:border-b-0 dark:border-slate-700/50";
+        tr.className = (y === year ? "bg-accent-cyan/5 " : "") + "border-b border-slate-200/80 last:border-b-0 dark:border-slate-700/50";
         tr.id = id;
         var th = document.createElement("th");
         th.scope = "row";
@@ -315,7 +341,7 @@
       function fillYear(y, data) {
         var tr = yearRow(y);
         var total = data.total || {};
-        tr.children[1].textContent = km(total.real_km);
+        tr.children[1].textContent = num(total.real_km);
         tr.children[2].textContent = fmt.format(total.jobs_completed || 0);
       }
 
@@ -342,35 +368,177 @@
         });
       }
 
-      function fillLastJob(job) {
+      // Two drivers on one contract: same source city, destination and cargo,
+      // started minutes apart. Cargo names are localized per driver
+      // ("Cars" vs "Auto's"), so match on cargo_id, not the name. A canceled
+      // job never became a delivery, so it does not join the names.
+      var SHARED_JOB_WINDOW = 30 * 60 * 1000;
+
+      var flagImg = function (code) {
+        var img = document.createElement("img");
+        img.src = "https://flagcdn.com/h40/" + code + ".png";
+        img.alt = "";
+        img.loading = "lazy";
+        // inline-block: the theme preflight makes img block, which would
+        // strand every flag on its own line; align-middle (preflight's
+        // vertical-align) only takes effect on inline-level boxes.
+        img.className = "inline-block h-3 w-auto rounded-[2px] align-middle";
+        return img;
+      };
+
+      // City id to ISO country code, for the route flags. Trucky does not
+      // expose city countries, so this is a local lookup covering every city
+      // in the delivery history; ATS cities get the US flag. Event map
+      // locations have no country and are left out. Unknown ids simply get
+      // no flag, and warn in the console so they get noticed.
+      var CITY_COUNTRY = {
+        a_coruna: "es", aarhus: "dk", aberdeen: "gb", albacete: "es", alesund: "no", almeria: "es",
+        amsterdam: "nl", ancona: "it", andenes: "no", argostoli: "gr", athens: "gr", badajoz: "es",
+        banja_luka: "ba", barcelona: "es", beja: "pt", beograd: "rs", berlin: "de", bern: "ch",
+        bihac: "ba", bijelo_polje: "me", bodo: "no", bologna: "it", bordeaux: "fr", borgarnes: "is",
+        borlange: "se", bourges: "fr", bucuresti: "ro", budapest: "hu", burgos: "es", bystrica: "sk",
+        cagliari: "it", calais: "fr", casper: "us", cassino: "it", chania: "gr", chios: "gr",
+        coimbra: "pt", cordoba: "es", craiova: "ro", debrecen: "hu", dijon: "fr", dombas: "no",
+        duisburg: "de", durres: "al", dusseldorf: "de", edirne: "tr", evora: "pt", falun: "se",
+        frankfurt: "de", galati: "ro", gavle: "se", geneve: "ch", graz: "at", grimsby: "gb",
+        guarda: "pt", hamar: "no", hamburg: "de", hannover: "de", haparanda: "se", helsinki: "fi",
+        heraklion: "gr", hofn: "is", innsbruck: "at", ioannina: "gr", istanbul: "tr", joensuu: "fi",
+        kajaani: "fi", kalamata: "gr", kassel: "de", kavala: "gr", kokkola: "fi", koln: "de",
+        koper: "si", kosice: "sk", kouvola: "fi", kristiansund: "no", kuopio: "fi", kuusamo: "fi",
+        lamia: "gr", lappeenranta: "fi", larissa: "gr", larochelle: "fr", laurel: "us", leipzig: "de",
+        liege: "be", lillehammer: "no", linkoping: "se", linz: "at", lisboa: "pt", livorno: "it",
+        ljubljana: "si", lleida: "es", lodz: "pl", loviisa: "fi", lublin: "pl", lyon: "fr",
+        madrid: "es", magdeburg: "de", malaga: "es", manchester: "gb", mannheim: "de", maribor: "si",
+        mengibar: "es", mikkeli: "fi", mitilini: "gr", moab: "us", munchen: "de", murcia: "es",
+        napoli: "it", narvik: "no", navia: "es", newcastle: "gb", nis: "rs", nogales: "es",
+        nurnberg: "de", ogden: "us", olhao: "pt", olsztyn: "pl", ontario: "us", orebro: "se",
+        osijek: "hr", osnabruck: "de", ostersund: "se", parma: "it", patras: "gr", pecs: "hu",
+        pitesti: "ro", pleven: "bg", plovdiv: "bg", podgorica: "me", ponte_de_sor: "pt", porto: "pt",
+        porto_vecchi: "fr", prague: "cz", price: "us", pristina: "xk", puertollano: "es", reims: "fr",
+        rhodes: "gr", rijeka: "hr", roma: "it", roscoff: "fr", rotterdam: "nl", sacramento: "us",
+        salamanca: "es", salzburg: "at", sarajevo: "ba", sassari: "it", setubal: "pt", sevilla: "es",
+        skelleftea: "se", skopje: "mk", sofia: "bg", steinkjer: "no", stockholm: "se", strasbourg: "fr",
+        stuttgart: "de", sundsvall: "se", svolvaer: "no", szeged: "hu", taranto: "it", tarragona: "es",
+        tekirdag: "tr", terni: "it", teruel: "es", thessaloniki: "gr", tirana: "al", tornio: "fi",
+        toulouse: "fr", trikala: "gr", tromso: "no", trondheim: "no", turku: "fi", tuzla: "ba",
+        twin_falls: "us", uppsala: "se", vaasa: "fi", valladolid: "es", veli_tarnovo: "bg", venezia: "it",
+        vernal: "us", vigo: "es", villarreal: "es", vlore: "al", warszawa: "pl", winsen: "de",
+        wroclaw: "pl", zagreb: "hr", zaragoza: "es", zenica: "ba", zurich: "ch"
+      };
+
+      // Unknown ids mean the table missed a new Trucky city (or it is an
+      // event map location); warn so the missing flag is not silent.
+      var warnUnknownCity = function (id, name) {
+        if (id && !CITY_COUNTRY[id]) {
+          console.warn("vtc: no country for city " + id + " (" + name + "), add it to CITY_COUNTRY");
+        }
+      };
+
+      function sharedJobDrivers(job, jobs) {
+        var start = job.started_at ? new Date(job.started_at).getTime() : NaN;
+        var list = [{ name: job.driver && job.driver.name, url: job.driver && job.driver.public_url, at: start }];
+        if (!list[0].name) return [];
+        jobs.forEach(function (other) {
+          if (!other.driver || !other.driver.name) return;
+          if (other.user_id === job.user_id) return;
+          if (other.canceled_at) return;
+          if (other.source_city_id !== job.source_city_id || other.destination_city_id !== job.destination_city_id) return;
+          if (other.cargo_id !== job.cargo_id) return;
+          var otherStart = other.started_at ? new Date(other.started_at).getTime() : NaN;
+          if (isNaN(start) || isNaN(otherStart) || Math.abs(start - otherStart) > SHARED_JOB_WINDOW) return;
+          for (var i = 0; i < list.length; i++) {
+            if (list[i].name === other.driver.name) return;
+          }
+          list.push({ name: other.driver.name, url: other.driver.public_url, at: otherStart });
+        });
+        list.sort(function (a, b) { return a.at - b.at; });
+        return list;
+      }
+
+      function fillLastJob(job, jobs) {
         var when = job.completed_at ? new Date(job.completed_at) : null;
-        text("cfl-last-chip", when ? chipFmt.format(when) : "latest");
-        text("cfl-last-driver", job.driver && job.driver.name ? job.driver.name : "n/a");
-        text("cfl-last-route", (job.source_city_name || "?") + " → " + (job.destination_city_name || "?"));
-        text("cfl-last-cargo", (job.cargo_name || "?") + (job.cargo_mass_t ? ", " + fmt.format(job.cargo_mass_t) + " t" : ""));
+        var drivers = sharedJobDrivers(job, jobs);
+        var driverEl = $("cfl-last-driver");
+        driverEl.textContent = "";
+        drivers.forEach(function (d, i) {
+          if (i > 0) {
+            var sep = document.createElement("span");
+            sep.className = "font-medium text-accent-amber/50";
+            sep.textContent = " & ";
+            driverEl.appendChild(sep);
+          }
+          if (d.url) {
+            var a = document.createElement("a");
+            a.href = d.url;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            // Amber to match the card's values; the utility beats the cyan
+            // in .nerdy-link (utilities layer comes after components).
+            a.className = "nerdy-link text-accent-amber";
+            a.textContent = d.name;
+            driverEl.appendChild(a);
+          } else {
+            driverEl.appendChild(document.createTextNode(d.name));
+          }
+        });
+        if (!drivers.length) text("cfl-last-driver", "n/a");
+        var combined = drivers.length > 1;
+        text("cfl-last-driver-label", combined ? "Drivers:" : "Driver:");
+        // Two drivers can be in different trucks, so the row only makes
+        // sense for solo deliveries.
+        $("cfl-last-truck-row").classList.toggle("hidden", combined);
+        warnUnknownCity(job.source_city_id, job.source_city_name);
+        warnUnknownCity(job.destination_city_id, job.destination_city_name);
+        var srcCode = CITY_COUNTRY[job.source_city_id] || null;
+        var dstCode = CITY_COUNTRY[job.destination_city_id] || null;
+        var route = $("cfl-last-route");
+        route.textContent = "";
+        // City and flag share a no-wrap span so a wrap can only happen at
+        // the arrow, never stranding a flag on its own line.
+        var from = document.createElement("span");
+        from.className = "whitespace-nowrap";
+        if (srcCode) {
+          from.appendChild(flagImg(srcCode));
+          from.appendChild(document.createTextNode(" "));
+        }
+        from.appendChild(document.createTextNode(job.source_city_name || "?"));
+        route.appendChild(from);
+        route.appendChild(document.createTextNode(" → "));
+        var to = document.createElement("span");
+        to.className = "whitespace-nowrap";
+        if (dstCode) {
+          to.appendChild(flagImg(dstCode));
+          to.appendChild(document.createTextNode(" "));
+        }
+        to.appendChild(document.createTextNode(job.destination_city_name || "?"));
+        route.appendChild(to);
+        dimValue("cfl-last-cargo", job.cargo_name || "?", job.cargo_mass_t ? ", " + num(job.cargo_mass_t) + " t" : "");
         text("cfl-last-truck", [job.vehicle_brand_name, job.vehicle_model_name].filter(Boolean).join(" ") || "n/a");
-        text("cfl-last-distance", km(job.real_driven_distance_km));
-        text("cfl-last-revenue", fmt.format(Math.round(job.revenue || 0)) + " " + (job.currency || currency));
-        text("cfl-last-duration", job.duration || "n/a");
-        var link = $("cfl-last-link");
-        link.hidden = true;
+        dimValue("cfl-last-distance", num(job.real_driven_distance_km), " km");
+        dimValue("cfl-last-revenue", num(job.revenue), " " + (job.currency || currency));
+        text("cfl-last-duration", shortDuration(job.duration) || "n/a");
+        var wrap = $("cfl-last-link-wrap");
+        wrap.classList.add("hidden");
         if (job.public_url) {
-          link.href = job.public_url;
-          link.hidden = false;
+          $("cfl-last-link").href = job.public_url;
+          wrap.classList.remove("hidden");
         }
         text("cfl-last-when", when ? whenFmt.format(when) + " UTC" : "n/a");
-        $("cfl-last-foot").classList.remove("hidden");
+        var foot = $("cfl-last-foot");
+        foot.classList.remove("hidden");
+        foot.classList.add("flex");
       }
 
       function failLastJob() {
-        text("cfl-last-chip", "n/a");
-        ["cfl-last-driver", "cfl-last-route", "cfl-last-cargo", "cfl-last-truck",
+        text("cfl-last-driver-label", "Driver:");
+        $("cfl-last-truck-row").classList.remove("hidden");
+        ["cfl-last-when", "cfl-last-driver", "cfl-last-route", "cfl-last-cargo", "cfl-last-truck",
          "cfl-last-distance", "cfl-last-revenue", "cfl-last-duration"].forEach(function (id) { text(id, "n/a"); });
       }
 
       function failCompany() {
         text("cfl-name", "Trucky hub");
-        text("cfl-slogan", "server refresh pending, see the link below");
+        text("cfl-slogan", "server refresh pending");
         text("cfl-members", "n/a");
         text("cfl-at-since", "since " + FOUNDING_YEAR);
       }
@@ -385,9 +553,11 @@
         if (isNaN(t.getTime())) throw new Error("bad stamp");
         var label = stampFmt.format(t) + " UTC";
         if (Date.now() - t.getTime() > STALE_AFTER) {
-          text("cfl-fetched", "server refresh overdue, numbers from " + label);
+          stampDot("bg-accent-amber");
+          text("cfl-fetched", "refresh overdue, last ran " + label);
         } else {
-          text("cfl-fetched", "refreshed on the server at " + label);
+          stampDot("bg-accent-emerald");
+          text("cfl-fetched", "refreshed " + label);
         }
       }
 
@@ -396,7 +566,7 @@
         getJSON("alltime.json").then(fillAllTime),
         getJSON("jobs.json").then(function (response) {
           if (!response.data || !response.data.length) throw new Error("no jobs");
-          return fillLastJob(response.data[0]);
+          return fillLastJob(response.data[0], response.data);
         }),
         getJSON("stamp.json").then(fillStamp),
         loadMonths(),
@@ -410,9 +580,11 @@
         if (results[2].status === "rejected") failLastJob();
         var anyOk = results.some(function (result) { return result.status === "fulfilled"; });
         if (!anyOk) {
-          text("cfl-fetched", "server refresh pending, try the hub page");
+          stampDot("bg-slate-400");
+          text("cfl-fetched", "refresh pending");
         } else if (results[3].status === "rejected") {
-          text("cfl-fetched", "numbers from the Trucky hub API, server refresh pending");
+          stampDot("bg-slate-400");
+          text("cfl-fetched", "no refresh timestamp");
         }
       });
     })();
