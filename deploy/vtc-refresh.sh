@@ -4,7 +4,8 @@
 # Runs on the server (cron). Downloads the public Trucky hub endpoints for
 # CloudFabrik Logistics into OUT as static JSON files that nginx serves at
 # /vtc-data/. Only this server ever talks to Trucky; site visitors only ever
-# read these pre-generated files. Requires GNU date and curl (any Linux).
+# read these pre-generated files. Requires GNU date and curl (any Linux);
+# runs under any POSIX sh, including dash, which the server uses as /bin/sh.
 #
 # By default the JSON lands in vtc-data/ next to this script, which on the
 # server is <deploy path>/vtc-data since publish.sh uploads the script there.
@@ -51,7 +52,10 @@ i=0
 while [ $i -lt 6 ]; do
     ym=$(months_ago "$i")
     y=${ym%%-*}
-    m=$((10#${ym#*-}))
+    # POSIX sh has no 10#N base notation (dash rejects it), so strip a
+    # leading zero with parameter expansion instead.
+    m=${ym#*-}
+    m=${m#0}
     fetch "/company/$ID/stats/monthly?month=$m&year=$y" "monthly-$y-$m.json"
     i=$((i + 1))
 done
