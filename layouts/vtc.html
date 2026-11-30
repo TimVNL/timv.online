@@ -1,7 +1,7 @@
 {{ define "main" }}
   <div class="mx-auto max-w-4xl">
     <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-      <article id="cfl-company" aria-busy="true" class="nerdy-card nerdy-card-accent-amber flex flex-col justify-center p-6">
+      <article id="cfl-company" aria-busy="true" class="nerdy-card nerdy-card-accent-amber flex flex-col justify-center p-6 lg:col-span-2">
         <div class="flex items-start justify-between gap-4">
           <div class="flex min-w-0 items-start gap-4">
             <div id="cfl-avatar-wrap" class="hidden h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-slate-300/70 bg-slate-100/80 dark:border-slate-700/80 dark:bg-slate-800/70">
@@ -19,7 +19,7 @@
         </div>
       </article>
 
-      <article id="cfl-months" aria-busy="true" class="nerdy-card nerdy-card-accent-cyan p-6">
+      <article id="cfl-months" aria-busy="true" class="nerdy-card nerdy-card-accent-cyan flex flex-col p-6">
         <div class="flex items-start justify-between gap-4">
           <h2 class="text-xl font-bold tracking-tight nerdy-card-title nerdy-title-accent-cyan">Last 6 months</h2>
           <span id="cfl-months-range" class="nerdy-chip nerdy-chip-cyan shrink-0 px-2.5 py-1 font-bold leading-4 tracking-wide uppercase">…</span>
@@ -35,7 +35,7 @@
           </thead>
           <tbody id="cfl-months-body"></tbody>
         </table>
-        <p class="mt-4 font-mono text-xs nerdy-muted-soft">Km as logged by TruckersMP drivers. Board is the position on Trucky's monthly company ranking. The top row is the month in progress.</p>
+        <p class="mt-auto pt-4 font-mono text-xs nerdy-muted-soft">Km as logged by TruckersMP drivers. Board is the position on Trucky's monthly company ranking. The top row is the month in progress.</p>
       </article>
 
       <article id="cfl-alltime" aria-busy="true" class="nerdy-card nerdy-card-accent-emerald p-6">
@@ -83,7 +83,7 @@
         </div>
       </article>
 
-      <article id="cfl-yearly" aria-busy="true" class="nerdy-card nerdy-card-accent-purple p-6">
+      <article id="cfl-yearly" aria-busy="true" class="nerdy-card nerdy-card-accent-purple flex flex-col p-6">
         <div class="flex items-start justify-between gap-4">
           <h2 class="text-xl font-bold tracking-tight nerdy-card-title nerdy-title-accent-purple">Per year</h2>
           <span class="nerdy-chip nerdy-chip-purple shrink-0 px-2.5 py-1 font-bold leading-4 tracking-wide uppercase">History</span>
@@ -98,10 +98,10 @@
           </thead>
           <tbody id="cfl-years"></tbody>
         </table>
-        <p class="mt-4 font-mono text-xs nerdy-muted-soft">Fleet totals per calendar year.</p>
+        <p class="mt-auto pt-4 font-mono text-xs nerdy-muted-soft">Fleet totals per calendar year.</p>
       </article>
 
-      <article id="cfl-last" aria-busy="true" class="nerdy-card nerdy-card-accent-amber p-6 lg:col-span-2">
+      <article id="cfl-last" aria-busy="true" class="nerdy-card nerdy-card-accent-amber p-6">
         <div class="flex items-start justify-between gap-4">
           <h2 class="text-xl font-bold tracking-tight nerdy-card-title nerdy-title-accent-amber">Last delivery</h2>
           <span id="cfl-last-chip" class="nerdy-chip nerdy-chip-amber shrink-0 px-2.5 py-1 font-bold leading-4 tracking-wide uppercase">…</span>
