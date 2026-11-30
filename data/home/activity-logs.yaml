@@ -1,0 +1,99 @@
+id: activity-logs
+type: activity
+icon: clock
+title: Activity Log
+activityLimit: 10
+featuredLimit: 5
+lookbackDays: 730
+includePosts: false
+items:
+  - activityDate: 2026-11-30
+    type: event
+    info:
+      label: November screen time
+      url: https://app.trakt.tv/users/timvnl/mir/2026/11
+      text: "42 plays and 31 hours across 8 shows and 3 movies on Trakt"
+  - activityDate: 2026-11-27
+    type: event
+    info:
+      label: Black Friday ops evening
+      url: https://www.linkedin.com/posts/hypernodecom_hypernode-blackfriday-magento-activity-7532054386622046208-nJfu
+      text: stayed late with the team the evening before Black Friday, monitoring the Black Friday dashboard and keeping a close eye on server performance
+  - activityDate: 2026-11-21
+    type: event
+    info:
+      label: Home Assistant config public
+      url: https://github.com/TimVNL/my-home-assistant
+      text: "made the Home Assistant configuration public: hand-written automations, packages, and Zigbee2MQTT config, with secrets excluded"
+  - activityDate: 2026-11-19
+    type: event
+    info:
+      label: PHP security release rollout
+      url: https://www.hypernode-status.com/incidents/1d3kf0s8jp3g
+      text: kept merchants, developers, and agencies informed as patched PHP versions were rolled out to all Hypernodes the same day the PHP project published its security releases, with brief Nginx and PHP restarts during the rollout
+  - activityDate: 2026-11-18
+    type: event
+    info:
+      label: NGINX2Root security update
+      url: https://www.linkedin.com/posts/hypernodecom_hypernode-nginx-security-activity-7528859539438329859-SLo8
+      text: "kept merchants, developers, and agencies informed as critical NGINX vulnerabilities (NGINX2Root: CVE-2026-123007, -123634, -123633, -121810, -113425) were disclosed, with mitigations rolled out platform-wide and HTTP/2 temporarily disabled until targeted patches landed the next day"
+  - activityDate: 2026-11-11
+    type: event
+    info:
+      label: nerdy theme vulnerability report
+      url: https://github.com/hugo-themes/nerdy/issues/8
+      text: reported a vulnerable postcss-selector-parser dependency via @tailwindcss/typography in the nerdy theme, closed as fixed three days later
+  - activityDate: 2026-11-11
+    type: event
+    info:
+      label: AbuseIPDB contributor
+      url: https://www.abuseipdb.com/user/371822
+      text: started reporting malicious IPs to AbuseIPDB
+  - activityDate: 2026-10-31
+    type: event
+    info:
+      label: October screen time
+      url: https://app.trakt.tv/users/timvnl/mir/2026/10
+      text: "177 plays and 78 hours across 9 shows and 6 movies on Trakt"
+  - activityDate: 2026-10-21
+    type: event
+    info:
+      label: PHP2Shell emergency patch window
+      url: https://www.linkedin.com/posts/hypernodecom_hypernode-php-security-activity-7518650410295803904-nBeR
+      text: together with the support team, kept merchants, developers, and agencies informed from emergency announcement to all-clear as the platform patched two critical PHP RCEs (CVE-2026-109618/109619) overnight
+  - activityDate: 2026-09-08
+    type: event
+    info:
+      label: StyleSmuggler follow-up
+      url: https://www.linkedin.com/posts/hypernodecom_magento-adobecommerce-ecommerce-activity-7503087476203249665-FYBj
+      text: guided merchants, developers, and agencies through Adobe's official patch (APSB26-146 / VULN-39341), key rotation, and store verification, closing out every thread from the weekend
+  - activityDate: 2026-09-05
+    type: event
+    info:
+      label: StyleSmuggler zero-day response
+      url: https://www.linkedin.com/posts/hypernodecom_magento-adobecommerce-securityalert-activity-7502016918892224513-j8kJ
+      text: wrote the first alerts to merchants, developers, and agencies as the WAF rollout and compromised store cleanups began during active exploitation of CVE-2026-75650
+  - activityDate: 2026-08-20
+    type: event
+    info:
+      label: Veluwe team outing
+      url: https://www.linkedin.com/posts/hypernodecom_yesterday-the-hypernode-team-traded-our-activity-7496513692415574016-H551
+      text: traded screens for the great outdoors with the team for fresh air, healthy competition, and a warm welcome for our newest colleague
+  - activityDate: 2026-08-14
+    type: event
+    info:
+      label: Adobe Commerce account-takeover block
+      url: https://changelog.hypernode.com/release-10921-adobe-commerce-account-takeover-block/
+      text: platform-wide block for CVE-2026-71362 (APSB26-92) shipped within days of Adobe's bulletin, took the patch-first guidance straight to affected merchants, developers, and agencies
+  - activityDate: 2026-02-06
+    type: event
+    info:
+      label: Datacenter tour
+      url: https://www.linkedin.com/posts/timvnl_activity-7427677204316172288-jsTx
+      text: up close with the hardware behind the platform, plus the 2026 strategy session, and the first photo of the complete Support Team
+  - activityDate: 2025-11-27
+    type: event
+    info:
+      label: Black Friday ops night
+      url: https://www.linkedin.com/posts/timvnl_activity-7399807897083322368-JJOn
+      text: all hands on deck at the Arnhem office, with tech, dev, and support monitoring server load through the night, fueled by pizza
