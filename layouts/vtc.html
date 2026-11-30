@@ -1,0 +1,394 @@
+{{ define "main" }}
+  <div class="mx-auto max-w-4xl">
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      <article id="cfl-company" aria-busy="true" class="nerdy-card nerdy-card-accent-amber flex flex-col justify-center p-6">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex min-w-0 items-start gap-4">
+            <div id="cfl-avatar-wrap" class="hidden h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-slate-300/70 bg-slate-100/80 dark:border-slate-700/80 dark:bg-slate-800/70">
+              <img id="cfl-avatar" class="h-full w-full object-contain p-1" alt="CloudFabrik Logistics company logo" loading="lazy">
+            </div>
+            <div class="min-w-0">
+              <h1 class="text-xl font-bold tracking-tight nerdy-card-title nerdy-title-accent-amber">
+                <span id="cfl-name">Loading</span>
+                <span id="cfl-tag" class="hidden align-middle" aria-hidden="true"></span>
+              </h1>
+              <p id="cfl-slogan" class="mt-1 line-clamp-2 text-sm leading-5 nerdy-muted-soft">fetching from the server</p>
+            </div>
+          </div>
+          <span id="cfl-members" class="nerdy-chip nerdy-chip-amber shrink-0 px-2.5 py-1 font-bold leading-4 tracking-wide uppercase">…</span>
+        </div>
+      </article>
+
+      <article id="cfl-months" aria-busy="true" class="nerdy-card nerdy-card-accent-cyan p-6">
+        <div class="flex items-start justify-between gap-4">
+          <h2 class="text-xl font-bold tracking-tight nerdy-card-title nerdy-title-accent-cyan">Last 6 months</h2>
+          <span id="cfl-months-range" class="nerdy-chip nerdy-chip-cyan shrink-0 px-2.5 py-1 font-bold leading-4 tracking-wide uppercase">…</span>
+        </div>
+        <table class="mt-4 w-full border-t border-slate-300/60 font-mono text-xs dark:border-slate-700/70">
+          <thead>
+            <tr class="border-b border-slate-200/80 text-left dark:border-slate-700/50">
+              <th scope="col" class="py-2 font-bold uppercase tracking-widest nerdy-muted-soft">Month</th>
+              <th scope="col" class="py-2 text-right font-bold uppercase tracking-widest nerdy-muted-soft">Km</th>
+              <th scope="col" class="py-2 text-right font-bold uppercase tracking-widest nerdy-muted-soft">Jobs</th>
+              <th scope="col" class="py-2 text-right font-bold uppercase tracking-widest nerdy-muted-soft">Board</th>
+            </tr>
+          </thead>
+          <tbody id="cfl-months-body"></tbody>
+        </table>
+        <p class="mt-4 font-mono text-xs nerdy-muted-soft">Km as logged by TruckersMP drivers. Board is the position on Trucky's monthly company ranking. The top row is the month in progress.</p>
+      </article>
+
+      <article id="cfl-alltime" aria-busy="true" class="nerdy-card nerdy-card-accent-emerald p-6">
+        <div class="flex items-start justify-between gap-4">
+          <h2 class="text-xl font-bold tracking-tight nerdy-card-title nerdy-title-accent-emerald">All time</h2>
+          <span id="cfl-at-since" class="nerdy-chip nerdy-chip-emerald shrink-0 px-2.5 py-1 font-bold leading-4 tracking-wide uppercase">…</span>
+        </div>
+        <div class="mt-4 space-y-3 border-t border-slate-300/60 pt-4 font-mono text-xs dark:border-slate-700/70">
+          <div class="flex items-center justify-between gap-4 border-b border-slate-200/80 pb-2 last:border-b-0 last:pb-0 dark:border-slate-700/50">
+            <span class="nerdy-muted">Distance driven:</span>
+            <span id="cfl-at-distance" class="text-right font-bold text-accent-emerald">…</span>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b border-slate-200/80 pb-2 last:border-b-0 last:pb-0 dark:border-slate-700/50">
+            <span class="nerdy-muted">Jobs delivered:</span>
+            <span id="cfl-at-jobs" class="text-right font-bold text-accent-emerald">…</span>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b border-slate-200/80 pb-2 last:border-b-0 last:pb-0 dark:border-slate-700/50">
+            <span class="nerdy-muted">Damage-free deliveries:</span>
+            <span id="cfl-at-nodamage" class="text-right font-bold text-accent-emerald">…</span>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b border-slate-200/80 pb-2 last:border-b-0 last:pb-0 dark:border-slate-700/50">
+            <span class="nerdy-muted">Longest job:</span>
+            <span id="cfl-at-longest" class="text-right font-bold text-accent-emerald">…</span>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b border-slate-200/80 pb-2 last:border-b-0 last:pb-0 dark:border-slate-700/50">
+            <span class="nerdy-muted">Average job:</span>
+            <span id="cfl-at-avg" class="text-right font-bold text-accent-emerald">…</span>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b border-slate-200/80 pb-2 last:border-b-0 last:pb-0 dark:border-slate-700/50">
+            <span class="nerdy-muted">World of Trucks contracts:</span>
+            <span id="cfl-at-wot" class="text-right font-bold text-accent-emerald">…</span>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b border-slate-200/80 pb-2 last:border-b-0 last:pb-0 dark:border-slate-700/50">
+            <span class="nerdy-muted">Earned:</span>
+            <span id="cfl-at-earned" class="text-right font-bold text-accent-emerald">…</span>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b border-slate-200/80 pb-2 last:border-b-0 last:pb-0 dark:border-slate-700/50">
+            <span class="nerdy-muted">Biggest paycheck:</span>
+            <span id="cfl-at-biggest" class="text-right font-bold text-accent-emerald">…</span>
+          </div>
+          <div class="flex items-center justify-between gap-4 last:border-b-0 last:pb-0">
+            <span class="nerdy-muted">Late deliveries:</span>
+            <span id="cfl-at-late" class="text-right font-bold text-accent-emerald">…</span>
+          </div>
+        </div>
+      </article>
+
+      <article id="cfl-yearly" aria-busy="true" class="nerdy-card nerdy-card-accent-purple p-6">
+        <div class="flex items-start justify-between gap-4">
+          <h2 class="text-xl font-bold tracking-tight nerdy-card-title nerdy-title-accent-purple">Per year</h2>
+          <span class="nerdy-chip nerdy-chip-purple shrink-0 px-2.5 py-1 font-bold leading-4 tracking-wide uppercase">History</span>
+        </div>
+        <table class="mt-4 w-full border-t border-slate-300/60 font-mono text-xs dark:border-slate-700/70">
+          <thead>
+            <tr class="border-b border-slate-200/80 text-left dark:border-slate-700/50">
+              <th scope="col" class="py-2 font-bold uppercase tracking-widest nerdy-muted-soft">Year</th>
+              <th scope="col" class="py-2 text-right font-bold uppercase tracking-widest nerdy-muted-soft">Km</th>
+              <th scope="col" class="py-2 text-right font-bold uppercase tracking-widest nerdy-muted-soft">Jobs</th>
+            </tr>
+          </thead>
+          <tbody id="cfl-years"></tbody>
+        </table>
+        <p class="mt-4 font-mono text-xs nerdy-muted-soft">Fleet totals per calendar year.</p>
+      </article>
+
+      <article id="cfl-last" aria-busy="true" class="nerdy-card nerdy-card-accent-amber p-6 lg:col-span-2">
+        <div class="flex items-start justify-between gap-4">
+          <h2 class="text-xl font-bold tracking-tight nerdy-card-title nerdy-title-accent-amber">Last delivery</h2>
+          <span id="cfl-last-chip" class="nerdy-chip nerdy-chip-amber shrink-0 px-2.5 py-1 font-bold leading-4 tracking-wide uppercase">…</span>
+        </div>
+        <div class="mt-4 space-y-3 border-t border-slate-300/60 pt-4 font-mono text-xs dark:border-slate-700/70">
+          <div class="flex items-center justify-between gap-4 border-b border-slate-200/80 pb-2 last:border-b-0 last:pb-0 dark:border-slate-700/50">
+            <span class="nerdy-muted">Driver:</span>
+            <span id="cfl-last-driver" class="text-right font-bold text-accent-amber">…</span>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b border-slate-200/80 pb-2 last:border-b-0 last:pb-0 dark:border-slate-700/50">
+            <span class="nerdy-muted">Route:</span>
+            <span id="cfl-last-route" class="text-right font-bold text-accent-amber">…</span>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b border-slate-200/80 pb-2 last:border-b-0 last:pb-0 dark:border-slate-700/50">
+            <span class="nerdy-muted">Cargo:</span>
+            <span id="cfl-last-cargo" class="text-right font-bold text-accent-amber">…</span>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b border-slate-200/80 pb-2 last:border-b-0 last:pb-0 dark:border-slate-700/50">
+            <span class="nerdy-muted">Truck:</span>
+            <span id="cfl-last-truck" class="text-right font-bold text-accent-amber">…</span>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b border-slate-200/80 pb-2 last:border-b-0 last:pb-0 dark:border-slate-700/50">
+            <span class="nerdy-muted">Distance:</span>
+            <span id="cfl-last-distance" class="text-right font-bold text-accent-amber">…</span>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b border-slate-200/80 pb-2 last:border-b-0 last:pb-0 dark:border-slate-700/50">
+            <span class="nerdy-muted">Revenue:</span>
+            <span id="cfl-last-revenue" class="text-right font-bold text-accent-amber">…</span>
+          </div>
+          <div class="flex items-center justify-between gap-4 last:border-b-0 last:pb-0">
+            <span class="nerdy-muted">Drive time:</span>
+            <span id="cfl-last-duration" class="text-right font-bold text-accent-amber">…</span>
+          </div>
+        </div>
+        <p id="cfl-last-foot" class="mt-4 hidden font-mono text-xs nerdy-muted-soft">
+          delivered <span id="cfl-last-when">…</span>
+          <a id="cfl-last-link" class="nerdy-link underline" href="https://hub.truckyapp.com/company/23848" target="_blank" rel="noopener noreferrer" hidden> · view this delivery on the hub</a>
+        </p>
+      </article>
+    </div>
+
+    <p class="mt-4 font-mono text-xs nerdy-muted-soft" role="status">
+      numbers from the Trucky hub API, <span id="cfl-fetched">waiting for the server refresh</span> ·
+      <a class="nerdy-link underline" href="https://hub.truckyapp.com/company/23848" target="_blank" rel="noopener noreferrer">hub.truckyapp.com/company/23848</a>
+    </p>
+    <noscript>
+      <p class="mt-2 font-mono text-xs nerdy-muted-soft">Live numbers need JavaScript. The full stats are on the Trucky hub page.</p>
+    </noscript>
+  </div>
+
+  <script>
+    (function () {
+      var DATA = "/vtc-data";
+      var FOUNDING_YEAR = 2024;
+      var STALE_AFTER = 48 * 60 * 60 * 1000;
+      var fmt = new Intl.NumberFormat("en-US");
+      var monthFmt = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+      var stampFmt = new Intl.DateTimeFormat("en-US", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" });
+      var chipFmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+      var whenFmt = new Intl.DateTimeFormat("en-US", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" });
+      var currency = "T¢";
+      var $ = function (id) { return document.getElementById(id); };
+      var text = function (id, value) { $(id).textContent = value; };
+      var km = function (value) { return fmt.format(Math.round(value || 0)) + " km"; };
+      var board = function (position) { return position > 0 ? "#" + fmt.format(position) : "n/a"; };
+
+      var now = new Date();
+      var month = now.getUTCMonth() + 1;
+      var year = now.getUTCFullYear();
+
+      var monthList = [];
+      for (var mi = 0, md = new Date(Date.UTC(year, month - 1, 1)); mi < 6; mi++) {
+        monthList.push({ m: md.getUTCMonth() + 1, y: md.getUTCFullYear() });
+        md.setUTCMonth(md.getUTCMonth() - 1);
+      }
+
+      function getJSON(file) {
+        return fetch(DATA + "/" + file).then(function (response) {
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          return response.json();
+        });
+      }
+
+      function fillCompany(data) {
+        text("cfl-name", data.name || "CloudFabrik Logistics");
+        text("cfl-slogan", data.slogan || "");
+        text("cfl-members", fmt.format(data.members_count || 0) + " drivers");
+        if (data.currency) currency = data.currency;
+        var tag = $("cfl-tag");
+        if (data.tag) {
+          tag.textContent = data.tag;
+          tag.className = "nerdy-chip nerdy-chip-amber ml-2 align-middle px-2 py-0.5 font-mono text-[10px] font-bold uppercase leading-3";
+          tag.removeAttribute("aria-hidden");
+          tag.classList.remove("hidden");
+        }
+        if (data.avatar_url) {
+          var img = $("cfl-avatar");
+          img.addEventListener("error", function () { $("cfl-avatar-wrap").classList.add("hidden"); });
+          img.src = data.avatar_url;
+          $("cfl-avatar-wrap").classList.remove("hidden");
+        }
+      }
+
+      function monthRow(item) {
+        var id = "cfl-month-" + item.y + "-" + item.m;
+        var existing = document.getElementById(id);
+        if (existing) return existing;
+        var tr = document.createElement("tr");
+        tr.className = "border-b border-slate-200/80 last:border-b-0 dark:border-slate-700/50";
+        tr.id = id;
+        var th = document.createElement("th");
+        th.scope = "row";
+        th.className = "py-2 text-left font-bold text-accent-cyan";
+        th.textContent = monthFmt.format(new Date(Date.UTC(item.y, item.m - 1, 1)));
+        tr.appendChild(th);
+        for (var i = 0; i < 3; i++) {
+          var td = document.createElement("td");
+          td.className = "py-2 text-right font-bold";
+          tr.appendChild(td);
+        }
+        $("cfl-months-body").appendChild(tr);
+        return tr;
+      }
+
+      function fillMonthRow(item, data) {
+        var tr = monthRow(item);
+        var total = data.total || {};
+        var ets2 = data.ets2 || {};
+        tr.children[1].textContent = km(total.real_km);
+        tr.children[2].textContent = fmt.format(total.jobs_completed || 0);
+        tr.children[3].textContent = board(ets2.leaderbords_position_real_miles);
+      }
+
+      function failMonth(item) {
+        var tr = monthRow(item);
+        for (var i = 1; i < 4; i++) tr.children[i].textContent = "n/a";
+      }
+
+      function loadMonths() {
+        monthList.forEach(function (item) { monthRow(item).children[1].textContent = "…"; });
+        return Promise.allSettled(monthList.map(function (item) {
+          return getJSON("monthly-" + item.y + "-" + item.m + ".json").then(function (data) {
+            fillMonthRow(item, data);
+          });
+        })).then(function (results) {
+          results.forEach(function (result, i) {
+            if (result.status === "rejected") failMonth(monthList[i]);
+          });
+          $("cfl-months").removeAttribute("aria-busy");
+        });
+      }
+
+      function fillAllTime(data) {
+        text("cfl-at-distance", km(data.distance_driven_on_job_km));
+        text("cfl-at-jobs", fmt.format(data.jobs_delivered || 0));
+        text("cfl-at-nodamage", fmt.format(data.no_damage_jobs || 0) + " of " + fmt.format(data.jobs_delivered || 0));
+        text("cfl-at-longest", km(data.max_real_distance_km));
+        text("cfl-at-avg", km(data.avg_real_distance_km));
+        text("cfl-at-wot", fmt.format(data.wotr_contracts || 0));
+        text("cfl-at-earned", fmt.format(Math.round(data.total_earned_money || 0)) + " " + currency);
+        text("cfl-at-biggest", fmt.format(Math.round(data.max_revenue || 0)) + " " + currency);
+        text("cfl-at-late", fmt.format(data.total_jobs_late || 0));
+      }
+
+      function yearRow(y) {
+        var id = "cfl-year-" + y;
+        var existing = document.getElementById(id);
+        if (existing) return existing;
+        var tr = document.createElement("tr");
+        tr.className = "border-b border-slate-200/80 last:border-b-0 dark:border-slate-700/50";
+        tr.id = id;
+        var th = document.createElement("th");
+        th.scope = "row";
+        th.className = "py-2 text-left font-bold text-accent-purple";
+        th.textContent = y;
+        tr.appendChild(th);
+        for (var i = 0; i < 2; i++) {
+          var td = document.createElement("td");
+          td.className = "py-2 text-right font-bold";
+          tr.appendChild(td);
+        }
+        $("cfl-years").appendChild(tr);
+        return tr;
+      }
+
+      function fillYear(y, data) {
+        var tr = yearRow(y);
+        var total = data.total || {};
+        tr.children[1].textContent = km(total.real_km);
+        tr.children[2].textContent = fmt.format(total.jobs_completed || 0);
+      }
+
+      function failYear(y) {
+        var tr = yearRow(y);
+        for (var i = 1; i < 3; i++) tr.children[i].textContent = "n/a";
+      }
+
+      function loadYears() {
+        var years = [];
+        for (var y = year; y >= FOUNDING_YEAR; y--) {
+          years.push(y);
+          yearRow(y);
+        }
+        return Promise.allSettled(years.map(function (y) {
+          return getJSON("yearly-" + y + ".json").then(function (data) {
+            fillYear(y, data);
+          });
+        })).then(function (results) {
+          results.forEach(function (result, i) {
+            if (result.status === "rejected") failYear(years[i]);
+          });
+          $("cfl-yearly").removeAttribute("aria-busy");
+        });
+      }
+
+      function fillLastJob(job) {
+        var when = job.completed_at ? new Date(job.completed_at) : null;
+        text("cfl-last-chip", when ? chipFmt.format(when) : "latest");
+        text("cfl-last-driver", job.driver && job.driver.name ? job.driver.name : "n/a");
+        text("cfl-last-route", (job.source_city_name || "?") + " → " + (job.destination_city_name || "?"));
+        text("cfl-last-cargo", (job.cargo_name || "?") + (job.cargo_mass_t ? ", " + fmt.format(job.cargo_mass_t) + " t" : ""));
+        text("cfl-last-truck", [job.vehicle_brand_name, job.vehicle_model_name].filter(Boolean).join(" ") || "n/a");
+        text("cfl-last-distance", km(job.real_driven_distance_km));
+        text("cfl-last-revenue", fmt.format(Math.round(job.revenue || 0)) + " " + (job.currency || currency));
+        text("cfl-last-duration", job.duration || "n/a");
+        var link = $("cfl-last-link");
+        link.hidden = true;
+        if (job.public_url) {
+          link.href = job.public_url;
+          link.hidden = false;
+        }
+        text("cfl-last-when", when ? whenFmt.format(when) + " UTC" : "n/a");
+        $("cfl-last-foot").classList.remove("hidden");
+      }
+
+      function failLastJob() {
+        text("cfl-last-chip", "n/a");
+        ["cfl-last-driver", "cfl-last-route", "cfl-last-cargo", "cfl-last-truck",
+         "cfl-last-distance", "cfl-last-revenue", "cfl-last-duration"].forEach(function (id) { text(id, "n/a"); });
+      }
+
+      function failCompany() {
+        text("cfl-name", "Trucky hub");
+        text("cfl-slogan", "server refresh pending, see the link below");
+        text("cfl-members", "n/a");
+      }
+
+      function failAllTime() {
+        ["cfl-at-distance", "cfl-at-jobs", "cfl-at-nodamage", "cfl-at-longest", "cfl-at-avg",
+         "cfl-at-wot", "cfl-at-earned", "cfl-at-biggest", "cfl-at-late"].forEach(function (id) { text(id, "n/a"); });
+      }
+
+      function fillStamp(data) {
+        var t = new Date(data.fetched_at);
+        if (isNaN(t.getTime())) throw new Error("bad stamp");
+        var label = stampFmt.format(t) + " UTC";
+        if (Date.now() - t.getTime() > STALE_AFTER) {
+          text("cfl-fetched", "server refresh overdue, numbers from " + label);
+        } else {
+          text("cfl-fetched", "refreshed on the server at " + label);
+        }
+      }
+
+      Promise.allSettled([
+        getJSON("company.json").then(fillCompany),
+        getJSON("alltime.json").then(fillAllTime),
+        getJSON("jobs.json").then(function (response) {
+          if (!response.data || !response.data.length) throw new Error("no jobs");
+          return fillLastJob(response.data[0]);
+        }),
+        getJSON("stamp.json").then(fillStamp),
+        loadMonths(),
+        loadYears()
+      ]).then(function (results) {
+        $("cfl-company").removeAttribute("aria-busy");
+        $("cfl-alltime").removeAttribute("aria-busy");
+        $("cfl-last").removeAttribute("aria-busy");
+        if (results[0].status === "rejected") failCompany();
+        if (results[1].status === "rejected") failAllTime();
+        if (results[2].status === "rejected") failLastJob();
+        var anyOk = results.some(function (result) { return result.status === "fulfilled"; });
+        if (!anyOk) {
+          text("cfl-fetched", "server refresh pending, try the hub page");
+        } else if (results[3].status === "rejected") {
+          text("cfl-fetched", "numbers from the Trucky hub API, server refresh pending");
+        }
+      });
+    })();
+  </script>
+{{ end }}
