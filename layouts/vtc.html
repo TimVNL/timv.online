@@ -148,7 +148,7 @@
             <span id="cfl-last-duration" class="text-right font-bold text-accent-amber">…</span>
           </div>
         </div>
-        <p id="cfl-last-foot" class="mt-4 hidden flex justify-end font-mono text-xs nerdy-muted-soft">
+        <p id="cfl-last-foot" class="mt-4 hidden justify-end font-mono text-xs nerdy-muted-soft">
           <span id="cfl-last-link-wrap" class="hidden shrink-0">
             <a id="cfl-last-link" class="nerdy-chip nerdy-chip-cyan inline-flex items-center gap-1 whitespace-nowrap font-bold tracking-wider transition-colors hover:border-accent-cyan/50 hover:bg-accent-cyan/20 active:scale-95" href="https://hub.truckyapp.com/company/23848" target="_blank" rel="noopener noreferrer">view this delivery on Trucky <span aria-hidden="true">↗</span></a>
           </span>
@@ -390,7 +390,7 @@
       // expose city countries, so this is a local lookup covering every city
       // in the delivery history; ATS cities get the US flag. Event map
       // locations have no country and are left out. Unknown ids simply get
-      // no flag.
+      // no flag, and warn in the console so they get noticed.
       var CITY_COUNTRY = {
         a_coruna: "es", aarhus: "dk", aberdeen: "gb", albacete: "es", alesund: "no", almeria: "es",
         amsterdam: "nl", ancona: "it", andenes: "no", argostoli: "gr", athens: "gr", badajoz: "es",
@@ -426,6 +426,14 @@
         wroclaw: "pl", zagreb: "hr", zaragoza: "es", zenica: "ba", zurich: "ch"
       };
 
+      // Unknown ids mean the table missed a new Trucky city (or it is an
+      // event map location); warn so the missing flag is not silent.
+      var warnUnknownCity = function (id, name) {
+        if (id && !CITY_COUNTRY[id]) {
+          console.warn("vtc: no country for city " + id + " (" + name + "), add it to CITY_COUNTRY");
+        }
+      };
+
       function sharedJobDrivers(job, jobs) {
         var start = job.started_at ? new Date(job.started_at).getTime() : NaN;
         var list = [{ name: job.driver && job.driver.name, url: job.driver && job.driver.public_url, at: start }];
@@ -455,7 +463,7 @@
         drivers.forEach(function (d, i) {
           if (i > 0) {
             var sep = document.createElement("span");
-            sep.className = "font-medium nerdy-muted-soft";
+            sep.className = "font-medium text-accent-amber/50";
             sep.textContent = " & ";
             driverEl.appendChild(sep);
           }
@@ -464,7 +472,9 @@
             a.href = d.url;
             a.target = "_blank";
             a.rel = "noopener noreferrer";
-            a.className = "nerdy-link";
+            // Amber to match the card's values; the utility beats the cyan
+            // in .nerdy-link (utilities layer comes after components).
+            a.className = "nerdy-link text-accent-amber";
             a.textContent = d.name;
             driverEl.appendChild(a);
           } else {
@@ -477,6 +487,8 @@
         // Two drivers can be in different trucks, so the row only makes
         // sense for solo deliveries.
         $("cfl-last-truck-row").classList.toggle("hidden", combined);
+        warnUnknownCity(job.source_city_id, job.source_city_name);
+        warnUnknownCity(job.destination_city_id, job.destination_city_name);
         var srcCode = CITY_COUNTRY[job.source_city_id] || null;
         var dstCode = CITY_COUNTRY[job.destination_city_id] || null;
         var route = $("cfl-last-route");
@@ -512,7 +524,9 @@
           wrap.classList.remove("hidden");
         }
         text("cfl-last-when", when ? whenFmt.format(when) + " UTC" : "n/a");
-        $("cfl-last-foot").classList.remove("hidden");
+        var foot = $("cfl-last-foot");
+        foot.classList.remove("hidden");
+        foot.classList.add("flex");
       }
 
       function failLastJob() {
