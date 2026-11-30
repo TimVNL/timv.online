@@ -22,7 +22,7 @@ Tim Veluwenkamp's personal site.
 - The Projects grid and the Activity Log render a visible subset (`featuredLimit` in their data files) with the rest behind a more/less toggle; the toggle lives in the shadowed section partials.
 - Snapshot data (trakt months, homelab containers, uptime) changes only when Tim supplies fresh numbers.
 - The /vtc/ page reads /vtc-data/*.json, refreshed server-side by deploy/vtc-refresh.sh: publish.sh uploads the script next to the releases and refreshes the data once per deploy; the daily cron on the server is installed by hand. The script writes to vtc-data/ next to itself; for local dev point OUT at static/vtc-data (gitignored, never committed).
-- layouts/ contains only overrides of theme partials; the theme supplies the rest.
+- layouts/ contains only overrides of theme partials; the theme supplies the rest. layouts/baseof.html is shadowed from the theme and treats the vtc layout as a home-style surface (no header/footer, main provides its own container); keep it in sync when the theme's baseof changes.
 - The palette lives in assets/css/custom.css as CSS variable overrides: Latte for light mode, Frappé accents on deep tinted surfaces for dark. Style new components with the variables (--accent-*, --background, --surface, --card); the theme hardcodes slate colors in places, so copied classes drift from the palette.
 - The Activity Log section and the tail command both read data/home/activity-logs.yaml; add an entry once and it appears in both.
 - Deploys are release-based: each release lands in $DEPLOY_PATH/<commit-sha>/ with a current symlink, five kept. deploy/publish.sh supports --test, --list, --rollback, and --dry-run.
