@@ -7,12 +7,18 @@ featuredLimit: 5
 lookbackDays: 730
 includePosts: false
 items:
+  - activityDate: 2026-12-05
+    type: event
+    info:
+      label: ets2-convoy-server published
+      url: https://github.com/TimVNL/ets2-convoy-server
+      text: "published a Docker image for the ETS2 dedicated convoy server with strict configuration validation and a non-root, capability-dropped container, after reporting 529 fixable CVEs in the upstream image"
   - activityDate: 2026-11-30
     type: event
     info:
       label: November screen time
       url: https://app.trakt.tv/users/timvnl/mir/2026/11
-      text: "42 plays and 31 hours across 8 shows and 3 movies on Trakt"
+      text: "44 plays and 32 hours across 8 shows and 3 movies on Trakt"
   - activityDate: 2026-11-27
     type: event
     info:
