@@ -7,6 +7,12 @@ featuredLimit: 5
 lookbackDays: 730
 includePosts: false
 items:
+  - activityDate: 2026-12-05
+    type: event
+    info:
+      label: ets2-convoy-server published
+      url: https://github.com/TimVNL/ets2-convoy-server
+      text: "published a Docker image for the ETS2 dedicated convoy server with strict configuration validation and a non-root, capability-dropped container, after reporting 529 fixable CVEs in the upstream image"
   - activityDate: 2026-11-30
     type: event
     info:
