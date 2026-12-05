@@ -2,7 +2,7 @@ id: featured-projects
 type: projects
 icon: code
 title: Projects
-featuredLimit: 8
+featuredLimit: 7
 items:
   - title: hypernode-botstopper-policies
     role: Ongoing · Maintainer
@@ -59,18 +59,6 @@ items:
     links:
       - label: Code
         url: https://github.com/TimVNL/my-home-assistant
-        icon: github
-  - title: ets2-convoy-server
-    role: Ongoing · Maintainer
-    description: Dockerized Euro Truck Simulator 2 dedicated convoy server with strict configuration validation. Runs at home on Unraid.
-    tech:
-      - Docker
-      - Python
-    accent: emerald
-    type: Open Source
-    links:
-      - label: Code
-        url: https://github.com/TimVNL/ets2-convoy-server
         icon: github
   - title: RocaNLD
     role: Ongoing · Webmaster
