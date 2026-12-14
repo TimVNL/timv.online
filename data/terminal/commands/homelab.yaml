@@ -30,6 +30,6 @@ services:
   - name: arcane
     image: ghcr.io/getarcaneapp/manager
     status: Up
-  - name: EuroTruckSimulator2
-    image: ich777/steamcmd:ets2
+  - name: ets2-convoy-server
+    image: ghcr.io/timvnl/ets2-convoy-server
     status: Up
