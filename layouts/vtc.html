@@ -148,11 +148,6 @@
             <span id="cfl-last-duration" class="text-right font-bold text-accent-amber">…</span>
           </div>
         </div>
-        <p id="cfl-last-foot" class="mt-4 hidden justify-end font-mono text-xs nerdy-muted-soft">
-          <span id="cfl-last-link-wrap" class="hidden shrink-0">
-            <a id="cfl-last-link" class="nerdy-chip nerdy-chip-cyan inline-flex items-center gap-1 whitespace-nowrap font-bold tracking-wider transition-colors hover:border-accent-cyan/50 hover:bg-accent-cyan/20 active:scale-95" href="https://hub.truckyapp.com/company/23848" target="_blank" rel="noopener noreferrer">view this delivery on Trucky <span aria-hidden="true">↗</span></a>
-          </span>
-        </p>
       </article>
     </div>
 
@@ -517,16 +512,7 @@
         dimValue("cfl-last-distance", num(job.real_driven_distance_km), " km");
         dimValue("cfl-last-revenue", num(job.revenue), " " + (job.currency || currency));
         text("cfl-last-duration", shortDuration(job.duration) || "n/a");
-        var wrap = $("cfl-last-link-wrap");
-        wrap.classList.add("hidden");
-        if (job.public_url) {
-          $("cfl-last-link").href = job.public_url;
-          wrap.classList.remove("hidden");
-        }
         text("cfl-last-when", when ? whenFmt.format(when) + " UTC" : "n/a");
-        var foot = $("cfl-last-foot");
-        foot.classList.remove("hidden");
-        foot.classList.add("flex");
       }
 
       function failLastJob() {
